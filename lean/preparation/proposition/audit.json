@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d plus one vertices only a complete graph can fill because there is no room for a larger witness clique.",
+      "clause": "kalaicompletion",
+      "conclusion": "Full rank means d times the vertex count minus the number of trivial infinitesimal motions.",
+      "definitions": "The rigidity rank comes from the matrix with the position difference in each incident vertex block.",
+      "dependencies": "The proof follows invariance of the rigidity row span at each completion and the final full rank.",
+      "hypotheses": "The graph is weakly saturated for cliques of order dimension plus two and has at least dimension plus one vertices.",
+      "nonvacuity": "The origin and standard basis points give a full simplex and a concrete general-position placement.",
+      "quantifiers": "The variable dimension starts at one and every general-position real placement is considered for every weakly saturated graph.",
+      "scope_and_credit": "Theorem 2.1 attributes the rigidity implication to Gil Kalai and cites his proof as reference twenty.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d49a0b19eb19ee6720361ae6b29d14368a2451f6d91e123009c3c140feb0b5c5",
+  "repository": "lean4human/L4H-20261215-054926-2FEA-KalaiRigidityFromWeakSaturation",
+  "reviewer_operation": "site-review-1fdoyv2xwjcsK3piInapEeTcZi8mUJu3iKR2dnSqohM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The variable dimension starts at one and every general-position real placement is considered for every weakly saturated graph. Full rank means d times the vertex count minus the number of trivial infinitesimal motions. The proof follows invariance of the rigidity row span at each completion and the final full rank. Theorem 2.1 attributes the rigidity implication to Gil Kalai and cites his proof as reference twenty.",
+  "source_digest": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
+  "target_id": "proposition"
+}

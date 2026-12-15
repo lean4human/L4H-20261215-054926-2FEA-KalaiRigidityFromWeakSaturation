@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 2.1 (Kalai [20]). Let G be a Kd+2-weakly saturated graph on at least d + 1\nvertices. Then every general-position realization of G in Rd is infinitesimally rigid.",
+      "id": "kalaicompletion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    Relation.ReflTransGen (completesClique d) G ⊤ →\n    ∀ p : Fin n → Fin d → ℝ, inGeneralPosition p → rankRigid G p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b47e3d8bd1f4070a31897d1623ddf135199a4494",
+  "reading": {
+    "en": {
+      "contribution": "The completion order certifies rigidity for all placements in general position.",
+      "credit": "Credited to Gil Kalai in Section 2 of Dubin and Peled.",
+      "motivation": "The completion order certifies rigidity for all placements in general position.",
+      "statement": "At every placement in $\\mathbb R^d$ in which each set of at most $d+1$ vertices is affinely independent, the rigidity matrix has rank $dn-\\binom{d+1}2$.",
+      "title": "Infinitesimal rigidity from clique completion"
+    },
+    "zh": {
+      "contribution": "补边顺序保证每个一般位置实现的无穷小刚性。",
+      "credit": "Dubin 和 Peled 在第二节将此定理归于 Gil Kalai。",
+      "motivation": "补边顺序保证每个一般位置实现的无穷小刚性。",
+      "statement": "在 $\\mathbb R^d$ 中每个至多 $d+1$ 个顶点均仿射无关的实现上，刚性矩阵的秩均为 $dn-\\binom{d+1}2$。",
+      "title": "补团推出无穷小刚性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FEA-KalaiRigidityFromWeakSaturation",
+  "review_scope": {
+    "boundary_cases": "A simplex requires no added edge and has independent edge rows.",
+    "correspondence": {
+      "conclusion": "At every placement in $\\mathbb R^d$ in which each set of at most $d+1$ vertices is affinely independent, the rigidity matrix has rank $dn-\\binom{d+1}2$.",
+      "correspondence": "Rank is tested on every placement satisfying affine independence on the prescribed subsets.",
+      "definitions": "Fix $d\\ge1$. A simple graph on $n\\ge d+1$ vertices can be completed by adding one edge at a time, each completing a new $K_{d+2}$.",
+      "hypotheses": "Fix $d\\ge1$. A simple graph on $n\\ge d+1$ vertices can be completed by adding one edge at a time, each completing a new $K_{d+2}$.",
+      "reviewer": "site-review-1fdoyv2xwjcsK3piInapEeTcZi8mUJu3iKR2dnSqohM",
+      "scope": "p. 5, Theorem 2.1",
+      "source_statement": "Theorem 2.1 (Kalai [20]). Let G be a Kd+2-weakly saturated graph on at least d + 1\nvertices. Then every general-position realization of G in Rd is infinitesimally rigid."
+    },
+    "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+    "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+    "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+    "preparer": "site-publication-b47e3d8bd1f4070a31897d1623ddf135199a4494",
+    "reviewer": "site-review-1fdoyv2xwjcsK3piInapEeTcZi8mUJu3iKR2dnSqohM",
+    "source_sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
+    "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gil Kalai"
+    ],
+    "locator": "p. 5, Theorem 2.1",
+    "path": "README.md",
+    "prior_credit": "Credited to Gil Kalai in Section 2 of Dubin and Peled.",
+    "revision": "b47e3d8bd1f4070a31897d1623ddf135199a4494",
+    "sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066"
+  },
+  "source_digest": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
+  "sources": {
+    "README.md": {
+      "sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef inGeneralPosition {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  ∀ S : Finset (Fin n), S.card ≤ d + 1 → AffineIndependent ℝ (fun i : ↥S => p i.val)\n\ndef squaredLength {n d : ℕ} (p : Fin n → Fin d → ℝ) (u v : Fin n) :=\n  ∑ i, (p u i - p v i)^2\n\ndef determinedIn {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) (D : ℕ) :=\n  ∀ q : Fin n → Fin D → ℝ,\n    (∀ u v, G.Adj u v → squaredLength p u v = squaredLength q u v) →\n    ∀ u v, squaredLength p u v = squaredLength q u v\n\ndef genericallyGlobal {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → determinedIn G p d\n\ndef highConnectivity {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) :=\n  ∀ S A B : Finset (Fin n), S.card ≤ d → A.Nonempty → B.Nonempty →\n    Disjoint A B → A ∪ B = Finset.univ \\ S →\n    ∃ u ∈ A, ∃ v ∈ B, G.Adj u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 1 ≤ d → d+1 ≤ n → ∀ G : SimpleGraph (Fin n),\n    Relation.ReflTransGen (completesClique d) G ⊤ →\n    ∀ p : Fin n → Fin d → ℝ, inGeneralPosition p → rankRigid G p",
+    "state": "preparing",
+    "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6"
+  },
+  "target_id": "proposition"
+}
