@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FEA-KalaiRigidityFromWeakSaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6",
+      "source": {
+        "revision": "b47e3d8bd1f4070a31897d1623ddf135199a4494",
+        "path": "README.md",
+        "sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "p. 5, Theorem 2.1",
+        "prior_credit": "Credited to Gil Kalai in Section 2 of Dubin and Peled."
+      },
+      "reading": {
+        "en": {
+          "statement": "At every placement in $\\mathbb R^d$ in which each set of at most $d+1$ vertices is affinely independent, the rigidity matrix has rank $dn-\\binom{d+1}2$.",
+          "title": "Infinitesimal rigidity from clique completion",
+          "value": "The completion order certifies rigidity for all placements in general position."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb R^d$ 中每个至多 $d+1$ 个顶点均仿射无关的实现上，刚性矩阵的秩均为 $dn-\\binom{d+1}2$。",
+          "title": "补团推出无穷小刚性",
+          "value": "补边顺序保证每个一般位置实现的无穷小刚性。"
+        }
+      }
+    }
+  }
 }
