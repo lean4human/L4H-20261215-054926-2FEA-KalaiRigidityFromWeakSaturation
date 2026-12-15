@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6",
-      "source": {
-        "revision": "b47e3d8bd1f4070a31897d1623ddf135199a4494",
-        "path": "README.md",
-        "sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
-        "authors": [
-          "Gil Kalai"
-        ],
-        "locator": "p. 5, Theorem 2.1",
-        "prior_credit": "Credited to Gil Kalai in Section 2 of Dubin and Peled."
-      },
       "reading": {
         "en": {
           "statement": "At every placement in $\\mathbb R^d$ in which each set of at most $d+1$ vertices is affinely independent, the rigidity matrix has rank $dn-\\binom{d+1}2$.",
@@ -35,7 +23,43 @@
           "title": "补团推出无穷小刚性",
           "value": "补边顺序保证每个一般位置实现的无穷小刚性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A simplex requires no added edge and has independent edge rows.",
+        "correspondence": {
+          "conclusion": "At every placement in $\\mathbb R^d$ in which each set of at most $d+1$ vertices is affinely independent, the rigidity matrix has rank $dn-\\binom{d+1}2$.",
+          "correspondence": "Rank is tested on every placement satisfying affine independence on the prescribed subsets.",
+          "definitions": "Fix $d\\ge1$. A simple graph on $n\\ge d+1$ vertices can be completed by adding one edge at a time, each completing a new $K_{d+2}$.",
+          "hypotheses": "Fix $d\\ge1$. A simple graph on $n\\ge d+1$ vertices can be completed by adding one edge at a time, each completing a new $K_{d+2}$.",
+          "reviewer": "site-review-1fdoyv2xwjcsK3piInapEeTcZi8mUJu3iKR2dnSqohM",
+          "scope": "p. 5, Theorem 2.1",
+          "source_statement": "Theorem 2.1 (Kalai [20]). Let G be a Kd+2-weakly saturated graph on at least d + 1\nvertices. Then every general-position realization of G in Rd is infinitesimally rigid."
+        },
+        "dependencies": "Finite cuts, affine independence, squared distances and the rigidity matrix.",
+        "domains": "Finite simple graphs and positive dimensional real coordinate spaces.",
+        "evidence": {
+          "audit_sha256": "161189f83b4720731337291e01ea0cd978ac69d1952d9afe2554f9bc0ebe6940",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d49a0b19eb19ee6720361ae6b29d14368a2451f6d91e123009c3c140feb0b5c5"
+        },
+        "nonvacuity": "Complete graphs on sufficiently many vertices satisfy the graph assumptions.",
+        "preparer": "site-publication-b47e3d8bd1f4070a31897d1623ddf135199a4494",
+        "reviewer": "site-review-1fdoyv2xwjcsK3piInapEeTcZi8mUJu3iKR2dnSqohM",
+        "source_sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066",
+        "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6"
+      },
+      "source": {
+        "authors": [
+          "Gil Kalai"
+        ],
+        "locator": "p. 5, Theorem 2.1",
+        "path": "README.md",
+        "prior_credit": "Credited to Gil Kalai in Section 2 of Dubin and Peled.",
+        "revision": "b47e3d8bd1f4070a31897d1623ddf135199a4494",
+        "sha256": "8849091bd841dd98260854e7355d56feb5c159ccd4b8125c81bea3b23a682066"
+      },
+      "state": "ready",
+      "target_digest": "3a3b7139b10cf265dba0818b4b9a858423e0d89aac0094ed80e1a071266560a6"
     }
   }
 }
