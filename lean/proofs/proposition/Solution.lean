@@ -624,7 +624,7 @@ private lemma rank_eq_of_ker_eq {n d : ℕ} {G H : SimpleGraph (Fin n)} (p : Fin
   rw [hker] at hG
   omega
 
-theorem wishpool_proof : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro d n hd hn G hsat p hp
   unfold rankRigid
   have hrank_eq : (rigidityMatrix G p).rank = (rigidityMatrix (⊤ : SimpleGraph (Fin n)) p).rank :=
